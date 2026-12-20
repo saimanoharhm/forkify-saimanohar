@@ -33,7 +33,7 @@ A modern, responsive recipe search and meal-planning web application built with 
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/](https://github.com/)saimanoharhm/forkify-saimanohar.git
+   git clone https://github.com/saimanoharhm/forkify-saimanohar.git
    cd forkify-saimanohar
    ```
 2. Install dependencies:
