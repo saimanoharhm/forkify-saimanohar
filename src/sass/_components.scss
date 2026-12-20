@@ -1,0 +1,282 @@
+%btn {
+  background-image: $gradient;
+  border-radius: $radius-pill;
+  border: none;
+  color: #fff;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  letter-spacing: 0.01em;
+  transition: transform $transition, box-shadow $transition, filter $transition;
+  box-shadow: $shadow-primary;
+
+  &:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+    box-shadow: 0 10px 24px rgba(200, 82, 46, 0.32);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+}
+
+.btn {
+  @extend %btn;
+
+  padding: 1.25rem 2.8rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+
+  svg {
+    height: 1.9rem;
+    width: 1.9rem;
+    fill: currentColor;
+  }
+}
+
+.btn--small {
+  &,
+  &:link,
+  &:visited {
+    @extend %btn;
+
+    font-size: 1.4rem;
+    font-weight: 700;
+    padding: 1.2rem 2.6rem;
+    text-decoration: none;
+
+    svg {
+      height: 1.8rem;
+      width: 1.8rem;
+      fill: currentColor;
+    }
+  }
+}
+
+.btn--inline {
+  color: $color-grey-dark-1;
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 600;
+  border: 1px solid $color-border;
+  background-color: $color-surface;
+  padding: 0.75rem 1.4rem;
+  border-radius: $radius-pill;
+  cursor: pointer;
+  box-shadow: $shadow-xs;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all $transition;
+
+  svg {
+    height: 1.5rem;
+    width: 1.5rem;
+    fill: $color-primary;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    color: $color-primary;
+    border-color: $color-primary;
+    background-color: $color-primary-soft;
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+}
+
+.btn--round {
+  background-image: $gradient;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  height: 4.8rem;
+  width: 4.8rem;
+  flex-shrink: 0;
+  box-shadow: $shadow-primary;
+  transition: transform $transition, box-shadow $transition, filter $transition;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    transform: scale(1.07);
+    filter: brightness(1.05);
+    box-shadow: 0 12px 26px rgba(200, 82, 46, 0.35);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 3px;
+  }
+
+  svg {
+    height: 2.2rem;
+    width: 2.2rem;
+    fill: #fff;
+  }
+}
+
+.btn--tiny {
+  height: 2.8rem;
+  width: 2.8rem;
+  border-radius: 50%;
+  border: 1px solid $color-border;
+  background: $color-surface;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all $transition;
+
+  svg {
+    height: 1.6rem;
+    width: 1.6rem;
+    fill: $color-primary;
+    transition: all $transition;
+  }
+
+  &:hover {
+    border-color: $color-primary;
+    background: $color-primary-soft;
+    transform: scale(1.08);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+}
+
+.heading--2 {
+  font-family: $font-display;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: $color-grey-dark-1;
+  letter-spacing: -0.02em;
+  margin-bottom: 2.2rem;
+  text-align: center;
+  position: relative;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 4.4rem;
+    height: 3px;
+    border-radius: $radius-pill;
+    background: $gradient;
+    margin: 1rem auto 0;
+  }
+}
+
+.link:link,
+.link:visited {
+  color: $color-primary;
+  text-decoration: none;
+  font-weight: 600;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.spinner {
+  margin: 6rem auto;
+  text-align: center;
+
+  svg {
+    height: 5rem;
+    width: 5rem;
+    fill: $color-primary;
+    animation: rotate 1.2s infinite linear;
+  }
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.message,
+.error {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 5.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.6rem;
+
+  & > div {
+    width: 5.6rem;
+    height: 5.6rem;
+    border-radius: 50%;
+    background: $color-primary-soft;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  svg {
+    height: 2.8rem;
+    width: 2.8rem;
+    fill: $color-primary;
+  }
+
+  p {
+    font-size: 1.6rem;
+    line-height: 1.55;
+    font-weight: 600;
+    color: $color-grey-dark-2;
+  }
+}
+
+.error > div {
+  background: #fdeceb;
+  svg {
+    fill: #c0392b;
+  }
+}
+
+.message--welcome {
+  padding: 12rem 3rem;
+
+  p {
+    font-family: $font-display;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: $color-grey-dark-1;
+  }
+
+  @media only screen and (max-width: $bp-medium) {
+    padding: 5.5rem 2.4rem;
+  }
+}

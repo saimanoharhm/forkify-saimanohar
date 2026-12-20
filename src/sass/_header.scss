@@ -1,0 +1,254 @@
+.header {
+  grid-area: head;
+  background-color: rgba($color-surface, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid $color-border;
+  padding: 1.6rem 3rem;
+  display: grid;
+  grid-template-columns: auto minmax(26rem, 1fr) auto;
+  align-items: center;
+  gap: 2.4rem;
+  position: relative;
+  z-index: 40;
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  &__logo {
+    height: 4rem;
+    width: auto;
+    display: block;
+    transition: transform $transition;
+
+    &:hover {
+      transform: scale(1.03);
+    }
+  }
+
+  @media only screen and (max-width: $bp-tablet) {
+    padding: 1.4rem 2rem;
+    gap: 1.6rem;
+    grid-template-columns: auto minmax(20rem, 1fr) auto;
+  }
+
+  @media only screen and (max-width: $bp-medium) {
+    padding: 1.4rem 1.6rem;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 1.2rem;
+
+    &__brand {
+      grid-column: 1 / 2;
+      grid-row: 1 / 2;
+    }
+
+    &__logo {
+      height: 3.4rem;
+    }
+  }
+}
+
+.search {
+  background-color: $color-grey-light-1;
+  border: 1.5px solid $color-border;
+  border-radius: $radius-pill;
+  display: flex;
+  align-items: center;
+  padding: 0.45rem 0.45rem 0.45rem 2.2rem;
+  max-width: 56rem;
+  width: 100%;
+  justify-self: center;
+  transition: border-color $transition, box-shadow $transition, background-color $transition;
+
+  &:focus-within {
+    background-color: $color-surface;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 4px rgba($color-primary, 0.12);
+  }
+
+  &__field {
+    border: none;
+    background: none;
+    font-family: inherit;
+    color: $color-grey-dark-1;
+    font-size: 1.5rem;
+    font-weight: 500;
+    width: 100%;
+    min-width: 0;
+    padding: 0.6rem 1rem 0.6rem 0;
+
+    &:focus {
+      outline: none;
+    }
+
+    &::placeholder {
+      color: $color-muted;
+      font-weight: 400;
+    }
+  }
+
+  &__btn {
+    padding: 1.05rem 2.4rem;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+    box-shadow: none;
+
+    &:hover {
+      box-shadow: $shadow-primary;
+    }
+  }
+
+  @media only screen and (max-width: $bp-medium) {
+    grid-column: 1 / -1;
+    grid-row: 2 / 3;
+    max-width: 100%;
+    padding: 0.4rem 0.4rem 0.4rem 1.8rem;
+
+    &__btn {
+      padding: 0.95rem 1.8rem;
+    }
+  }
+
+  @media only screen and (max-width: $bp-smallest) {
+    &__btn span {
+      display: none;
+    }
+
+    &__btn {
+      padding: 1rem;
+      border-radius: 50%;
+    }
+  }
+}
+
+.nav {
+  align-self: center;
+
+  &__list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  &__item {
+    position: relative;
+  }
+
+  &__btn {
+    font-family: inherit;
+    color: $color-grey-dark-1;
+    font-size: 1.35rem;
+    font-weight: 700;
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-pill;
+    cursor: pointer;
+    padding: 0.95rem 1.6rem;
+    transition: all $transition;
+    white-space: nowrap;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+
+    svg {
+      height: 1.9rem;
+      width: 1.9rem;
+      fill: $color-primary;
+      flex-shrink: 0;
+    }
+
+    &:hover {
+      background-color: $color-primary-soft;
+      border-color: rgba($color-primary, 0.35);
+      color: $color-primary-dark;
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-primary;
+      outline-offset: 2px;
+    }
+  }
+
+  @media only screen and (max-width: $bp-medium) {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+
+    &__list {
+      gap: 0.6rem;
+    }
+
+    &__btn {
+      padding: 0.8rem 1.2rem;
+      font-size: 1.25rem;
+    }
+  }
+
+  @media only screen and (max-width: $bp-smallest) {
+    &__btn span {
+      display: none;
+    }
+
+    &__btn {
+      padding: 0.9rem;
+      border-radius: 50%;
+    }
+  }
+}
+
+.bookmarks {
+  padding: 1.2rem;
+  position: absolute;
+  top: calc(100% + 1rem);
+  right: 0;
+  z-index: 50;
+  width: 38rem;
+  max-width: calc(100vw - 2.4rem);
+  max-height: 70vh;
+  overflow-y: auto;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-lg;
+
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+
+  &__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .message {
+    padding: 3rem 2rem;
+  }
+
+  // Open on desktop hover OR mobile/tablet tap focus
+  &:hover,
+  .nav__item:hover &,
+  .nav__item:focus-within & {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  @media only screen and (max-width: $bp-small) {
+    position: fixed;
+    top: 7.2rem;
+    right: 1.2rem;
+    left: 1.2rem;
+    width: auto;
+    max-width: none;
+  }
+}

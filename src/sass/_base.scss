@@ -1,0 +1,168 @@
+// ============================================================================
+// DESIGN TOKENS — Editorial Culinary Theme (Terracotta, Sage & Warm Alabaster)
+// ============================================================================
+
+$color-primary: #c8522e; // Roasted terracotta
+$color-primary-dark: #a64021; // Deep paprika (hover)
+$color-primary-soft: #f9ebe6; // Soft terracotta tint
+
+$color-grad-1: #d96b43;
+$color-grad-2: #b84222;
+
+$color-sage: #2d5a43; // Fresh basil / sage green
+$color-sage-soft: #eaf2ee; // Soft sage tint
+
+$color-bg-page: #f5f1eb; // Warm cream page canvas
+$color-surface: #ffffff; // Pure white elevated card
+$color-grey-light-1: #faf8f4; // Soft alabaster
+$color-grey-light-2: #f1ece4; // Warm linen surface
+$color-grey-light-3: #b3a89d; // Placeholder / subtle icon
+$color-border: #e5ddd3; // Hairline warm border
+
+$color-grey-dark-1: #1f1b17; // Rich espresso text
+$color-grey-dark-2: #62584f; // Warm slate secondary text
+$color-muted: #8a7f75; // Tertiary caption text
+
+$gradient: linear-gradient(135deg, $color-grad-1 0%, $color-grad-2 100%);
+$gradient-sage: linear-gradient(135deg, #3a6e53 0%, $color-sage 100%);
+
+$font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+$font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+  Roboto, sans-serif;
+
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 20px;
+$radius-pill: 999px;
+
+$shadow-xs: 0 1px 2px rgba(31, 27, 23, 0.05);
+$shadow-sm: 0 4px 12px rgba(31, 27, 23, 0.06);
+$shadow-md: 0 12px 32px rgba(31, 27, 23, 0.09);
+$shadow-lg: 0 24px 60px rgba(31, 27, 23, 0.14);
+$shadow-primary: 0 8px 20px rgba(200, 82, 46, 0.25);
+
+$transition: 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+// Breakpoints
+$bp-large: 78.15em; // 1250px
+$bp-tablet: 64em; // 1024px
+$bp-medium: 52em; // 832px
+$bp-small: 37.5em; // 600px
+$bp-smallest: 31.25em; // 500px
+
+// Reset
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%; // 1rem = 10px
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+
+  @media only screen and (max-width: $bp-tablet) {
+    font-size: 59%;
+  }
+
+  @media only screen and (max-width: $bp-small) {
+    font-size: 56.25%;
+  }
+}
+
+body {
+  font-family: $font-sans;
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: $color-grey-dark-1;
+  background-color: $color-bg-page;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(217, 107, 67, 0.1) 0px, transparent 48%),
+    radial-gradient(at 100% 100%, rgba(45, 90, 67, 0.08) 0px, transparent 48%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  padding: 2.8rem 2rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media only screen and (max-width: $bp-large) {
+    padding: 1.6rem 1.2rem;
+  }
+
+  @media only screen and (max-width: $bp-medium) {
+    padding: 0;
+    background-image: none;
+    background-color: $color-surface;
+  }
+}
+
+// Main application shell
+.container {
+  max-width: 132rem;
+  min-height: calc(100vh - 5.6rem);
+  margin: 0 auto;
+  background-color: $color-surface;
+  border-radius: $radius-lg;
+  border: 1px solid rgba($color-border, 0.8);
+  overflow: hidden;
+  box-shadow: $shadow-lg;
+
+  display: grid;
+  grid-template-rows: auto auto auto minmax(78rem, 1fr);
+  grid-template-columns: 37rem minmax(0, 1fr);
+  grid-template-areas:
+    'head head'
+    'feature feature'
+    'tools tools'
+    'list recipe';
+
+  @media only screen and (max-width: $bp-tablet) {
+    grid-template-columns: 30rem minmax(0, 1fr);
+  }
+
+  @media only screen and (max-width: $bp-medium) {
+    max-width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas:
+      'head'
+      'feature'
+      'tools'
+      'list'
+      'recipe';
+  }
+}
+
+// Subtle custom scrollbars
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8cec3;
+  border-radius: $radius-pill;
+
+  &:hover {
+    background: #bfb2a5;
+  }
+}
+
+// Selection color
+::selection {
+  background-color: $color-primary-soft;
+  color: $color-primary-dark;
+}

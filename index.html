@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta name="theme-color" content="#c8522e" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="shortcut icon" href="src/img/favicon.png" type="image/x-icon" />
+
+    <link rel="stylesheet" href="src/sass/main.scss" />
+    <script type="module" src="src/js/controller.js"></script>
+
+    <title>forkify // Search over 1,000,000 recipes</title>
+  </head>
+
+  <body>
+    <div class="container">
+      <header class="header">
+        <a href="#" class="header__brand" aria-label="Forkify home">
+          <img src="src/img/logo.png" alt="Logo" class="header__logo" />
+        </a>
+
+        <form class="search" role="search">
+          <input
+            type="text"
+            class="search__field"
+            placeholder="Search over 1,000,000 recipes..."
+            aria-label="Search recipes"
+          />
+          <button class="btn search__btn" type="submit">
+            <svg class="search__icon">
+              <use href="src/img/icons.svg#icon-search"></use>
+            </svg>
+            <span>Search</span>
+          </button>
+        </form>
+
+        <nav class="nav" aria-label="Main navigation">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <button class="nav__btn nav__btn--add-recipe" type="button">
+                <svg class="nav__icon">
+                  <use href="src/img/icons.svg#icon-edit"></use>
+                </svg>
+                <span>Add recipe</span>
+              </button>
+            </li>
+            <li class="nav__item">
+              <button class="nav__btn nav__btn--bookmarks" type="button">
+                <svg class="nav__icon">
+                  <use href="src/img/icons.svg#icon-bookmark"></use>
+                </svg>
+                <span>Bookmarks</span>
+              </button>
+              <div class="bookmarks">
+                <ul class="bookmarks__list">
+                  <div class="message">
+                    <div>
+                      <svg>
+                        <use href="src/img/icons.svg#icon-smile"></use>
+                      </svg>
+                    </div>
+                    <p>
+                      No bookmarks yet. Find a nice recipe and bookmark it :)
+                    </p>
+                  </div>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <section class="feature-bar" aria-label="Recipe controls">
+        <div class="feature-bar__sort">
+          <label for="sort-recipes">Sort results</label>
+          <select id="sort-recipes" class="feature-select">
+            <option value="default">Relevance</option>
+            <option value="duration-asc">Duration: shortest first</option>
+            <option value="duration-desc">Duration: longest first</option>
+            <option value="ingredients-asc">Ingredients: fewest first</option>
+            <option value="ingredients-desc">Ingredients: most first</option>
+          </select>
+        </div>
+        <div class="feature-bar__nutrition">
+          <label for="spoonacular-key">Spoonacular API key (optional)</label>
+          <div class="feature-bar__nutrition-controls">
+            <input
+              id="spoonacular-key"
+              type="password"
+              autocomplete="off"
+              placeholder="Enter API key to enable nutrition"
+            />
+            <button class="feature-button" id="save-api-key" type="button">
+              Save key
+            </button>
+          </div>
+          <span id="nutrition-status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <aside class="tool-panel" aria-label="Shopping list and meal planner">
+        <section class="tool-panel__section tool-panel__section--shopping">
+          <div class="tool-panel__header">
+            <h2>Shopping list <span id="shopping-count">0</span></h2>
+            <div class="tool-actions">
+              <button
+                id="copy-shopping-list"
+                class="feature-button feature-button--ghost"
+                type="button"
+              >
+                Copy list
+              </button>
+              <button
+                id="clear-shopping-list"
+                class="feature-button feature-button--muted"
+                type="button"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+          <ul id="shopping-list" class="shopping-list">
+            <li class="tool-empty">Add ingredients from a recipe.</li>
+          </ul>
+        </section>
+
+        <section class="tool-panel__section tool-panel__section--planner">
+          <div class="tool-panel__header">
+            <h2>Next 7 days</h2>
+          </div>
+          <div id="meal-planner" class="meal-planner"></div>
+        </section>
+      </aside>
+
+      <div class="search-results">
+        <ul class="results"></ul>
+
+        <div class="pagination"></div>
+
+        <p class="copyright">
+          &copy; Copyright by
+          <a
+            class="twitter-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://www.linkedin.com/in/annamsai/"
+            >Annam Sai Manohar</a
+          >. Full-Stack Web Developer &amp; DevOps + Cloud Engineer.
+        </p>
+      </div>
+
+      <div class="recipe">
+        <div class="message message--welcome">
+          <div>
+            <svg>
+              <use href="src/img/icons.svg#icon-smile"></use>
+            </svg>
+          </div>
+          <p>Start by searching for a recipe or an ingredient. Have fun!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay hidden"></div>
+    <div
+      class="add-recipe-window hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Upload a recipe"
+    >
+      <button class="btn--close-modal" type="button" aria-label="Close modal">
+        &times;
+      </button>
+      <form class="upload">
+        <div class="upload__column">
+          <h3 class="upload__heading">Recipe data</h3>
+          <label>Title</label>
+          <input value="TEST" required name="title" type="text" />
+          <label>URL</label>
+          <input value="TEST" required name="sourceUrl" type="text" />
+          <label>Image URL</label>
+          <input value="TEST" required name="image" type="text" />
+          <label>Publisher</label>
+          <input value="TEST" required name="publisher" type="text" />
+          <label>Prep time</label>
+          <input value="23" required name="cookingTime" type="number" />
+          <label>Servings</label>
+          <input value="23" required name="servings" type="number" />
+        </div>
+
+        <div class="upload__column">
+          <h3 class="upload__heading">Ingredients</h3>
+          <label>Ingredient 1</label>
+          <input
+            value="0.5,kg,Rice"
+            type="text"
+            required
+            name="ingredient-1"
+            placeholder="Format: 'Quantity,Unit,Description'"
+          />
+          <label>Ingredient 2</label>
+          <input
+            value="1,,Avocado"
+            type="text"
+            name="ingredient-2"
+            placeholder="Format: 'Quantity,Unit,Description'"
+          />
+          <label>Ingredient 3</label>
+          <input
+            value=",,salt"
+            type="text"
+            name="ingredient-3"
+            placeholder="Format: 'Quantity,Unit,Description'"
+          />
+          <label>Ingredient 4</label>
+          <input
+            type="text"
+            name="ingredient-4"
+            placeholder="Format: 'Quantity,Unit,Description'"
+          />
+          <label>Ingredient 5</label>
+          <input
+            type="text"
+            name="ingredient-5"
+            placeholder="Format: 'Quantity,Unit,Description'"
+          />
+          <label>Ingredient 6</label>
+          <input
+            type="text"
+            name="ingredient-6"
+            placeholder="Format: 'Quantity,Unit,Description'"
+          />
+        </div>
+
+        <button class="btn upload__btn" type="submit">
+          <svg>
+            <use href="src/img/icons.svg#icon-upload-cloud"></use>
+          </svg>
+          <span>Upload</span>
+        </button>
+      </form>
+    </div>
+  </body>
+</html>

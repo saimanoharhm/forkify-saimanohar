@@ -1,0 +1,268 @@
+.recipe {
+  grid-area: recipe;
+  background-color: $color-grey-light-1;
+  min-width: 0;
+
+  // =========================================================================
+  // HERO FIGURE
+  // =========================================================================
+  &__fig {
+    height: clamp(26rem, 36vw, 40rem);
+    position: relative;
+    overflow: hidden;
+    background-color: $color-grey-dark-1;
+
+    // Rich dark bottom scrim for crisp white serif typography
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(22, 18, 15, 0.84) 0%,
+        rgba(22, 18, 15, 0.36) 45%,
+        rgba(22, 18, 15, 0.08) 100%
+      );
+      pointer-events: none;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  &__fig:hover &__img {
+    transform: scale(1.025);
+  }
+
+  &__title {
+    position: absolute;
+    bottom: 2.8rem;
+    left: 3.6rem;
+    right: 3.6rem;
+    z-index: 2;
+    font-family: $font-display;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 3.6vw, 4.2rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-align: left;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
+
+    span {
+      display: inline;
+      padding: 0;
+      background: none;
+    }
+
+    @media only screen and (max-width: $bp-small) {
+      bottom: 2rem;
+      left: 2rem;
+      right: 2rem;
+    }
+  }
+
+  // =========================================================================
+  // METADATA BAR (Time, Servings, User badge, Bookmark)
+  // =========================================================================
+  &__details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.4rem 2.2rem;
+    padding: 2rem 3.6rem;
+    background-color: $color-surface;
+    border-bottom: 1px solid $color-border;
+
+    @media only screen and (max-width: $bp-small) {
+      padding: 1.6rem 1.8rem;
+      gap: 1.2rem 1.4rem;
+    }
+  }
+
+  &__info {
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: $color-grey-dark-1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.4rem;
+    background-color: $color-grey-light-1;
+    border: 1px solid $color-border;
+    border-radius: $radius-pill;
+  }
+
+  &__info-icon {
+    height: 1.9rem;
+    width: 1.9rem;
+    fill: $color-primary;
+    flex-shrink: 0;
+  }
+
+  &__info-data {
+    font-weight: 800;
+    color: $color-grey-dark-1;
+  }
+
+  &__info-text {
+    color: $color-grey-dark-2;
+    font-weight: 500;
+    text-transform: lowercase;
+  }
+
+  &__info-buttons {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-left: 0.8rem;
+  }
+
+  &__user-generated {
+    background-color: $color-sage-soft;
+    border: 1px solid rgba($color-sage, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 4rem;
+    width: 4rem;
+    border-radius: 50%;
+    margin-left: auto;
+
+    &.hidden {
+      display: none;
+    }
+
+    svg {
+      height: 2rem;
+      width: 2rem;
+      fill: $color-sage;
+    }
+  }
+
+  .btn--bookmark {
+    margin-left: auto;
+  }
+
+  &__user-generated:not(.hidden) + .btn--bookmark {
+    margin-left: 0;
+  }
+
+  // =========================================================================
+  // INGREDIENTS SECTION
+  // =========================================================================
+  &__ingredients {
+    padding: 4rem 3.6rem;
+    background-color: $color-grey-light-1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    @media only screen and (max-width: $bp-small) {
+      padding: 3rem 1.8rem;
+    }
+  }
+
+  &__ingredient-list {
+    width: 100%;
+    max-width: 78rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    list-style: none;
+
+    @media only screen and (max-width: $bp-small) {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+  }
+
+  &__ingredient {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background-color: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    font-size: 1.45rem;
+    line-height: 1.45;
+    box-shadow: $shadow-xs;
+    transition: border-color $transition, transform $transition;
+
+    &:hover {
+      border-color: rgba($color-sage, 0.45);
+      transform: translateY(-1px);
+    }
+  }
+
+  &__icon {
+    height: 1.9rem;
+    width: 1.9rem;
+    fill: $color-sage;
+    flex: 0 0 auto;
+    margin-top: 0.15rem;
+  }
+
+  &__quantity {
+    font-weight: 800;
+    color: $color-primary-dark;
+    flex: 0 0 auto;
+    white-space: nowrap;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__description {
+    color: $color-grey-dark-1;
+    font-weight: 500;
+    min-width: 0;
+  }
+
+  &__unit {
+    font-weight: 700;
+    color: $color-grey-dark-2;
+    margin-right: 0.2rem;
+  }
+
+  // =========================================================================
+  // DIRECTIONS SECTION
+  // =========================================================================
+  &__directions {
+    margin: 0 3.6rem 4rem;
+    padding: 3.6rem 3.2rem;
+    background-color: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-sm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    @media only screen and (max-width: $bp-small) {
+      margin: 0 1.6rem 3rem;
+      padding: 2.8rem 2rem;
+    }
+  }
+
+  &__directions-text {
+    max-width: 54rem;
+    font-size: 1.55rem;
+    line-height: 1.65;
+    margin-bottom: 2.6rem;
+    color: $color-grey-dark-2;
+  }
+
+  &__publisher {
+    font-weight: 700;
+    color: $color-grey-dark-1;
+  }
+}
